@@ -1,0 +1,21 @@
+[package]
+name = "atsharp-ide"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "IDE graphique pour AT# — l'interpréteur d'algorithmique tunisienne"
+
+[[bin]]
+name = "atsharp-ide"
+path = "src/main.rs"
+
+[dependencies]
+atsharp = { path = "../atsharp" }
+eframe = "0.29"
+vt100 = "0.15"
+ariadne = "0.6"
+egui = "0.29"
+rfd = "0.14"
+portable-pty = "0.8"
