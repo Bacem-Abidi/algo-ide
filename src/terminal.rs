@@ -588,12 +588,19 @@ mod colour_tests {
     #[test]
     fn the_shell_echoes_what_is_typed() {
         let mut t = Terminal::spawn(std::env::temp_dir()).unwrap();
-        t.send("echo marqueur-$((6*7))\r");
+        // The command is expanded by the shell, so the output differs from the typed line.
+        // Windows opens cmd.exe, other platforms a POSIX shell.
+        let (command, expected) = if cfg!(windows) {
+            ("echo marqueur-%OS%\r", "marqueur-Windows_NT")
+        } else {
+            ("echo marqueur-$((6*7))\r", "marqueur-42")
+        };
+        t.send(command);
         let deadline = std::time::Instant::now() + std::time::Duration::from_secs(10);
         loop {
             t.poll();
             let screen = t.parser.screen().contents();
-            if screen.matches("marqueur-42").count() >= 1 && screen.contains("\nmarqueur-42") {
+            if screen.contains(&format!("\n{expected}")) {
                 break; // the command's output (not just the echoed input line)
             }
             assert!(std::time::Instant::now() < deadline, "screen: {screen}");
