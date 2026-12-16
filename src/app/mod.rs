@@ -64,7 +64,8 @@ impl Default for App {
             settings::load_last_folder(),
             cwd,
         );
-        let terminal = Terminal::spawn(project_root.clone()).expect("impossible de démarrer le terminal");
+        let terminal =
+            Terminal::spawn(project_root.clone()).expect("impossible de démarrer le terminal");
 
         Self {
             tabs: vec![Tab::new(None, SAMPLE_CODE.to_string())],
@@ -90,7 +91,8 @@ impl Default for App {
 impl eframe::App for App {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         // The window's close button: ask first if work would be lost.
-        if ctx.input(|i| i.viewport().close_requested()) && !self.allow_close && self.has_unsaved() {
+        if ctx.input(|i| i.viewport().close_requested()) && !self.allow_close && self.has_unsaved()
+        {
             ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
             self.confirm_close = None;
             self.confirm_quit = true;
@@ -427,7 +429,10 @@ mod tests {
     #[test]
     fn save_all_writes_every_modified_tab_and_keeps_the_active_one() {
         let dir = scratch("save-all");
-        let mut app = app_with_tabs(&[("a.algo", true), ("b.algo", false), ("c.algo", true)], &dir);
+        let mut app = app_with_tabs(
+            &[("a.algo", true), ("b.algo", false), ("c.algo", true)],
+            &dir,
+        );
         app.active = 1;
         assert!(app.has_unsaved());
 
@@ -435,9 +440,18 @@ mod tests {
 
         assert!(!app.has_unsaved());
         assert_eq!(app.active, 1);
-        assert_eq!(std::fs::read_to_string(dir.join("a.algo")).unwrap(), "nouveau");
-        assert_eq!(std::fs::read_to_string(dir.join("b.algo")).unwrap(), "ancien"); // untouched
-        assert_eq!(std::fs::read_to_string(dir.join("c.algo")).unwrap(), "nouveau");
+        assert_eq!(
+            std::fs::read_to_string(dir.join("a.algo")).unwrap(),
+            "nouveau"
+        );
+        assert_eq!(
+            std::fs::read_to_string(dir.join("b.algo")).unwrap(),
+            "ancien"
+        ); // untouched
+        assert_eq!(
+            std::fs::read_to_string(dir.join("c.algo")).unwrap(),
+            "nouveau"
+        );
         let _ = std::fs::remove_dir_all(dir);
     }
 

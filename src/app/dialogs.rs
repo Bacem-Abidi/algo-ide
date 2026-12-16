@@ -27,12 +27,15 @@ impl App {
             .anchor(Align2::CENTER_CENTER, vec2(0.0, 0.0))
             .show(ctx, |ui| {
                 ui.add_space(6.0);
-                ui.label(RichText::new(format!("Enregistrer les modifications de {name} ?")).size(15.0));
+                ui.label(
+                    RichText::new(format!("Enregistrer les modifications de {name} ?")).size(15.0),
+                );
                 ui.label(RichText::new("Elles seront perdues sinon.").color(theme::FG_MUTED));
                 ui.add_space(12.0);
                 ui.horizontal(|ui| {
-                    let save = egui::Button::new(RichText::new("Enregistrer").color(theme::FG_BRIGHT))
-                        .fill(theme::ACCENT);
+                    let save =
+                        egui::Button::new(RichText::new("Enregistrer").color(theme::FG_BRIGHT))
+                            .fill(theme::ACCENT);
                     if ui.add(save).clicked() {
                         self.confirm_close = None;
                         self.active = idx;
@@ -94,8 +97,8 @@ impl App {
                     } else {
                         "Enregistrer"
                     };
-                    let save =
-                        egui::Button::new(RichText::new(label).color(theme::FG_BRIGHT)).fill(theme::ACCENT);
+                    let save = egui::Button::new(RichText::new(label).color(theme::FG_BRIGHT))
+                        .fill(theme::ACCENT);
                     if ui.add(save).clicked() {
                         self.confirm_quit = false;
                         // Stay open if a save failed or a "save as" was cancelled.

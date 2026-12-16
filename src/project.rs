@@ -54,11 +54,19 @@ mod tests {
         );
         // Unusable candidates are skipped.
         assert_eq!(
-            initial_folder(Some(base.join("nope")), some(&base.join("gone")), cwd.clone()),
+            initial_folder(
+                Some(base.join("nope")),
+                some(&base.join("gone")),
+                cwd.clone()
+            ),
             cwd
         );
         assert_eq!(
-            initial_folder(Some(base.join("cwd").join("rel").join("x")), some(&last), cwd),
+            initial_folder(
+                Some(base.join("cwd").join("rel").join("x")),
+                some(&last),
+                cwd
+            ),
             last
         );
         let _ = std::fs::remove_dir_all(base);

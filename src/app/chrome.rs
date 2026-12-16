@@ -101,12 +101,16 @@ impl App {
             .frame(chrome_frame())
             .show(ctx, |ui| {
                 let bar = ui.max_rect();
-                ui.painter()
-                    .hline(bar.x_range(), bar.top(), Stroke::new(1.0_f32, theme::BORDER));
+                ui.painter().hline(
+                    bar.x_range(),
+                    bar.top(),
+                    Stroke::new(1.0_f32, theme::BORDER),
+                );
                 ui.horizontal_centered(|ui| {
                     ui.spacing_mut().item_spacing.x = 14.0;
 
-                    let (badge, _) = ui.allocate_exact_size(vec2(44.0, bar.height()), Sense::hover());
+                    let (badge, _) =
+                        ui.allocate_exact_size(vec2(44.0, bar.height()), Sense::hover());
                     ui.painter().rect_filled(badge, 0.0, theme::ACCENT);
                     ui.painter().text(
                         badge.center(),
@@ -116,7 +120,11 @@ impl App {
                         theme::FG_BRIGHT,
                     );
 
-                    let color = if self.tabs[self.active].run.as_ref().is_some_and(|r| r.failed()) {
+                    let color = if self.tabs[self.active]
+                        .run
+                        .as_ref()
+                        .is_some_and(|r| r.failed())
+                    {
                         theme::ERROR_RED
                     } else {
                         theme::FG

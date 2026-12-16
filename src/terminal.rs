@@ -272,8 +272,12 @@ impl Terminal {
 
         // Selection with the mouse.
         let cell_at = |p: egui::Pos2| -> (u16, u16) {
-            let col = ((p.x - area.left()) / cw).floor().clamp(0.0, (cols - 1) as f32) as u16;
-            let row = ((p.y - area.top()) / rh).floor().clamp(0.0, (rows - 1) as f32) as u16;
+            let col = ((p.x - area.left()) / cw)
+                .floor()
+                .clamp(0.0, (cols - 1) as f32) as u16;
+            let row = ((p.y - area.top()) / rh)
+                .floor()
+                .clamp(0.0, (rows - 1) as f32) as u16;
             (row, col)
         };
         if let Some(p) = resp.interact_pointer_pos() {
@@ -302,10 +306,14 @@ impl Terminal {
     }
 
     fn paint(&self, ui: &egui::Ui, area: Rect, font: &FontId, cw: f32, rh: f32, focused: bool) {
-        let painter = ui.painter().with_clip_rect(area.expand2(vec2(PADDING, 4.0)));
+        let painter = ui
+            .painter()
+            .with_clip_rect(area.expand2(vec2(PADDING, 4.0)));
         let screen = self.parser.screen();
         let (rows, cols) = screen.size();
-        let sel = self.selection.map(|(a, b)| if a <= b { (a, b) } else { (b, a) });
+        let sel = self
+            .selection
+            .map(|(a, b)| if a <= b { (a, b) } else { (b, a) });
 
         for row in 0..rows {
             let y = area.top() + row as f32 * rh;
@@ -525,8 +533,14 @@ mod tests {
     #[test]
     fn maps_keys() {
         let none = egui::Modifiers::NONE;
-        assert_eq!(key_sequence(Key::ArrowUp, none, false).as_deref(), Some("\x1b[A"));
-        assert_eq!(key_sequence(Key::ArrowUp, none, true).as_deref(), Some("\x1bOA"));
+        assert_eq!(
+            key_sequence(Key::ArrowUp, none, false).as_deref(),
+            Some("\x1b[A")
+        );
+        assert_eq!(
+            key_sequence(Key::ArrowUp, none, true).as_deref(),
+            Some("\x1bOA")
+        );
         assert_eq!(
             key_sequence(Key::D, egui::Modifiers::CTRL, false).as_deref(),
             Some("\x04")
@@ -557,7 +571,10 @@ mod colour_tests {
             key_sequence(Key::ArrowLeft, egui::Modifiers::CTRL, false).as_deref(),
             Some("\x1b[1;5D")
         );
-        assert_eq!(key_sequence(Key::Tab, shift, false).as_deref(), Some("\x1b[Z"));
+        assert_eq!(
+            key_sequence(Key::Tab, shift, false).as_deref(),
+            Some("\x1b[Z")
+        );
         assert_eq!(
             key_sequence(Key::Enter, egui::Modifiers::NONE, false).as_deref(),
             Some("\r")

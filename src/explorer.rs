@@ -99,7 +99,9 @@ fn list_dir(dir: &Path) -> Vec<(PathBuf, bool)> {
                 return None;
             }
             let is_dir = path.is_dir();
-            let is_algo = path.extension().is_some_and(|x| x.eq_ignore_ascii_case("algo"));
+            let is_algo = path
+                .extension()
+                .is_some_and(|x| x.eq_ignore_ascii_case("algo"));
             (is_dir || is_algo).then_some((path, is_dir))
         })
         .collect();
@@ -115,7 +117,8 @@ mod tests {
     use super::*;
 
     fn scratch_tree(name: &str) -> PathBuf {
-        let root = std::env::temp_dir().join(format!("atsharp-explorer-{name}-{}", std::process::id()));
+        let root =
+            std::env::temp_dir().join(format!("atsharp-explorer-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         for dir in ["sub", "empty", ".git"] {
             std::fs::create_dir_all(root.join(dir)).unwrap();

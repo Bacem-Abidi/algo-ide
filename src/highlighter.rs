@@ -254,7 +254,11 @@ pub fn highlight(source: &str) -> Vec<Span> {
             } else {
                 TokenClass::Plain
             };
-            spans.push(Span { start, end: i, class });
+            spans.push(Span {
+                start,
+                end: i,
+                class,
+            });
             continue;
         }
 
@@ -315,7 +319,12 @@ fn color_for(class: TokenClass) -> Color32 {
 }
 
 /// Build an egui LayoutJob from the source and its highlighted spans.
-pub fn layout_job(ui: &egui::Ui, source: &str, font: FontId, wrap_width: f32) -> egui::text::LayoutJob {
+pub fn layout_job(
+    ui: &egui::Ui,
+    source: &str,
+    font: FontId,
+    wrap_width: f32,
+) -> egui::text::LayoutJob {
     let mut job = egui::text::LayoutJob::default();
     job.wrap.max_width = wrap_width;
 
@@ -399,10 +408,16 @@ mod tests {
         let got = classes("x <- 3,14 // fin\n\"a \\\" b\" { note } /* c */");
         let kinds: Vec<_> = got.iter().map(|g| g.1).collect();
         assert!(kinds.contains(&TokenClass::Number));
-        assert_eq!(kinds.iter().filter(|k| **k == TokenClass::Comment).count(), 3);
+        assert_eq!(
+            kinds.iter().filter(|k| **k == TokenClass::Comment).count(),
+            3
+        );
         let string = got.iter().find(|g| g.1 == TokenClass::String).unwrap();
         assert_eq!(string.0, "\"a \\\" b\""); // the escaped quote does not end it
-        assert_eq!(got.iter().find(|g| g.1 == TokenClass::Number).unwrap().0, "3,14");
+        assert_eq!(
+            got.iter().find(|g| g.1 == TokenClass::Number).unwrap().0,
+            "3,14"
+        );
     }
 
     #[test]

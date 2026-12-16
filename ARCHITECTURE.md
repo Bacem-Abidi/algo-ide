@@ -15,7 +15,7 @@
 | `src/explorer.rs`    | Cached, expandable folder tree for the sidebar                                           |
 | `src/settings.rs`    | Remembers the last opened folder in the user's config directory                          |
 | `src/runner.rs`      | Runs a program on a worker thread; streams output, blocks on `LIRE` until the UI answers |
-| `src/diagnostics.rs` | Builds ariadne reports as coloured strings (mirrors `atsharp::diagnostics`)              |
+| `src/reports.rs`     | Builds ariadne reports as coloured strings (mirrors `atsharp::diagnostics`)              |
 | `src/ansi.rs`        | ANSI colour codes -> egui text                                                           |
 | `src/terminal.rs`    | PTY + vt100 emulator, keyboard mapping, rendering                                        |
 | `src/highlighter.rs` | Tokeniser and egui layout for syntax colours                                             |

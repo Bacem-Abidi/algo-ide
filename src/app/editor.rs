@@ -29,9 +29,18 @@ impl App {
         bottom_border(ui, strip);
 
         // Run button on the right.
-        let run = Rect::from_center_size(pos2(strip.right() - 22.0, strip.center().y), vec2(24.0, 24.0));
+        let run = Rect::from_center_size(
+            pos2(strip.right() - 22.0, strip.center().y),
+            vec2(24.0, 24.0),
+        );
         let mut run_ui = ui.new_child(egui::UiBuilder::new().max_rect(run));
-        if widgets::icon_button(&mut run_ui, Icon::Play, theme::SUCCESS_GREEN, "Exécuter (Ctrl+R)").clicked()
+        if widgets::icon_button(
+            &mut run_ui,
+            Icon::Play,
+            theme::SUCCESS_GREEN,
+            "Exécuter (Ctrl+R)",
+        )
+        .clicked()
         {
             self.run_current();
         }
@@ -52,13 +61,16 @@ impl App {
                             FontId::proportional(13.0),
                             Color32::PLACEHOLDER,
                         );
-                        let (rect, resp) =
-                            ui.allocate_exact_size(vec2(name.size().x + 66.0, HEIGHT), Sense::click());
+                        let (rect, resp) = ui.allocate_exact_size(
+                            vec2(name.size().x + 66.0, HEIGHT),
+                            Sense::click(),
+                        );
                         let close = Rect::from_center_size(
                             pos2(rect.right() - 18.0, rect.center().y),
                             vec2(20.0, 20.0),
                         );
-                        let close_resp = ui.interact(close, ui.id().with(("close", tab.id)), Sense::click());
+                        let close_resp =
+                            ui.interact(close, ui.id().with(("close", tab.id)), Sense::click());
                         let hovered = resp.hovered() || close_resp.hovered();
 
                         let painter = ui.painter();
@@ -76,7 +88,11 @@ impl App {
                                 Stroke::new(1.0_f32, theme::BORDER),
                             );
                         }
-                        painter.vline(rect.right(), rect.y_range(), Stroke::new(1.0_f32, theme::BORDER));
+                        painter.vline(
+                            rect.right(),
+                            rect.y_range(),
+                            Stroke::new(1.0_f32, theme::BORDER),
+                        );
 
                         let icon = Rect::from_center_size(
                             pos2(rect.left() + 17.0, rect.center().y),
@@ -86,7 +102,11 @@ impl App {
                         painter.galley(
                             pos2(rect.left() + 30.0, rect.center().y - name.size().y / 2.0),
                             name,
-                            if active { theme::FG_BRIGHT } else { theme::FG_MUTED },
+                            if active {
+                                theme::FG_BRIGHT
+                            } else {
+                                theme::FG_MUTED
+                            },
                         );
 
                         // A dot marks unsaved changes; hovering turns it into ×.
@@ -205,8 +225,10 @@ impl App {
 
                     // Gutter: pinned to the left edge while scrolling sideways,
                     // numbers aligned on the editor's own rows.
-                    let gutter =
-                        Rect::from_min_max(clip.min, pos2(clip.left() + gutter_width - 4.0, clip.bottom()));
+                    let gutter = Rect::from_min_max(
+                        clip.min,
+                        pos2(clip.left() + gutter_width - 4.0, clip.bottom()),
+                    );
                     ui.painter().rect_filled(gutter, 0.0, theme::EDITOR_BG);
                     for (i, row) in output.galley.rows.iter().enumerate() {
                         let y = top + row.rect.center().y;

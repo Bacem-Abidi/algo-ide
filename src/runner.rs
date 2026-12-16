@@ -14,7 +14,7 @@ use atsharp::interpreter::Interpreter;
 use atsharp::lexer::Lexer;
 use atsharp::parser::Parser;
 
-use crate::diagnostics;
+use crate::reports;
 
 enum Event {
     Output(String),
@@ -225,20 +225,20 @@ fn execute(
     let tokens = match Lexer::new(&source).tokenize() {
         Ok(t) => t,
         Err(errors) => {
-            return fail(diagnostics::lex_errors(&source, &filename, &errors));
+            return fail(reports::lex_errors(&source, &filename, &errors));
         }
     };
 
     // --- Parse ---
     let program = match Parser::new(tokens).parse() {
         Ok(p) => p,
-        Err(e) => return fail(diagnostics::parse_error(&source, &filename, &e)),
+        Err(e) => return fail(reports::parse_error(&source, &filename, &e)),
     };
 
     // --- Check ---
     let errors = Checker::new().check(&program);
     if !errors.is_empty() {
-        return fail(diagnostics::semantic_errors(&source, &filename, &errors));
+        return fail(reports::semantic_errors(&source, &filename, &errors));
     }
 
     // --- Run ---
@@ -260,7 +260,7 @@ fn execute(
         Ok(()) => {
             let _ = tx.send(Event::Done(true));
         }
-        Err(e) => fail(diagnostics::runtime_error(&source, &filename, &e)),
+        Err(e) => fail(reports::runtime_error(&source, &filename, &e)),
     }
 }
 
@@ -284,7 +284,10 @@ mod tests {
             );
             session.poll();
             if session.waiting {
-                session.input = inputs.next().expect("program asked for more input").to_string();
+                session.input = inputs
+                    .next()
+                    .expect("program asked for more input")
+                    .to_string();
                 session.submit_input();
             }
             std::thread::sleep(Duration::from_millis(2));

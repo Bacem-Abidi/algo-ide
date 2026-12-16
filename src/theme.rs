@@ -46,11 +46,23 @@ pub fn apply(ctx: &egui::Context) {
     style.visuals = egui::Visuals::dark();
 
     style.text_styles = [
-        (TextStyle::Heading, FontId::new(18.0, FontFamily::Proportional)),
+        (
+            TextStyle::Heading,
+            FontId::new(18.0, FontFamily::Proportional),
+        ),
         (TextStyle::Body, FontId::new(13.0, FontFamily::Proportional)),
-        (TextStyle::Button, FontId::new(13.0, FontFamily::Proportional)),
-        (TextStyle::Small, FontId::new(11.5, FontFamily::Proportional)),
-        (TextStyle::Monospace, FontId::new(13.5, FontFamily::Monospace)),
+        (
+            TextStyle::Button,
+            FontId::new(13.0, FontFamily::Proportional),
+        ),
+        (
+            TextStyle::Small,
+            FontId::new(11.5, FontFamily::Proportional),
+        ),
+        (
+            TextStyle::Monospace,
+            FontId::new(13.5, FontFamily::Monospace),
+        ),
     ]
     .into();
 
@@ -97,7 +109,7 @@ fn install_fonts(ctx: &egui::Context) {
     let mut fonts = egui::FontDefinitions::default();
     fonts.font_data.insert(
         "dejavu-mono".to_owned(),
-        egui::FontData::from_static(include_bytes!("../assets/DejaVuSansMono.ttf")),
+        egui::FontData::from_static(include_bytes!("../assets/fonts/DejaVuSansMono.ttf")),
     );
     if let Some(mono) = fonts.families.get_mut(&FontFamily::Monospace) {
         mono.insert(1.min(mono.len()), "dejavu-mono".to_owned());

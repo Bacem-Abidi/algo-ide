@@ -94,7 +94,12 @@ pub fn paint_icon(painter: &egui::Painter, rect: Rect, icon: Icon, color: Color3
                 p(0.12, -0.4),
                 p(0.12, -0.25),
             ]);
-            line(vec![p(-0.27, -0.25), p(-0.22, 0.4), p(0.22, 0.4), p(0.27, -0.25)]);
+            line(vec![
+                p(-0.27, -0.25),
+                p(-0.22, 0.4),
+                p(0.22, 0.4),
+                p(0.27, -0.25),
+            ]);
         }
         Icon::Stop => {
             painter.rect_stroke(Rect::from_center_size(c, vec2(s, s) * 0.56), 1.5, stroke);
@@ -161,7 +166,11 @@ pub fn list_row(
         Align2::LEFT_CENTER,
         label,
         FontId::proportional(13.0),
-        if selected { theme::FG_BRIGHT } else { theme::FG },
+        if selected {
+            theme::FG_BRIGHT
+        } else {
+            theme::FG
+        },
     );
     resp
 }
@@ -173,7 +182,8 @@ pub fn panel_tab(ui: &mut Ui, label: &str, active: bool, alert: bool) -> Respons
         .painter()
         .layout_no_wrap(label.to_uppercase(), font, Color32::PLACEHOLDER);
     let extra = if alert { 12.0 } else { 0.0 };
-    let (rect, resp) = ui.allocate_exact_size(vec2(galley.size().x + extra + 20.0, 32.0), Sense::click());
+    let (rect, resp) =
+        ui.allocate_exact_size(vec2(galley.size().x + extra + 20.0, 32.0), Sense::click());
     let color = if active || resp.hovered() {
         theme::FG_BRIGHT
     } else {
@@ -183,8 +193,11 @@ pub fn panel_tab(ui: &mut Ui, label: &str, active: bool, alert: bool) -> Respons
     let text_right = text_pos.x + galley.size().x;
     ui.painter().galley(text_pos, galley, color);
     if alert {
-        ui.painter()
-            .circle_filled(pos2(text_right + 8.0, rect.center().y), 3.5, theme::ERROR_RED);
+        ui.painter().circle_filled(
+            pos2(text_right + 8.0, rect.center().y),
+            3.5,
+            theme::ERROR_RED,
+        );
     }
     if active {
         ui.painter().hline(

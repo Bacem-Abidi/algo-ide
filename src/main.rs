@@ -1,9 +1,14 @@
+#![cfg_attr(
+    all(not(debug_assertions), target_os = "windows"),
+    windows_subsystem = "windows"
+)]
+
 mod ansi;
 mod app;
-mod diagnostics;
 mod explorer;
 mod highlighter;
 mod project;
+mod reports;
 mod runner;
 mod settings;
 mod tab;
@@ -21,7 +26,11 @@ fn main() -> eframe::Result<()> {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([1400.0, 900.0])
             .with_min_inner_size([900.0, 600.0])
-            .with_title("AT# IDE"),
+            .with_title("AT# IDE")
+            .with_icon(
+                eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon-256.png"))
+                    .expect("icône valide"),
+            ),
         ..Default::default()
     };
 

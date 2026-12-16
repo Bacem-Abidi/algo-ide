@@ -22,7 +22,10 @@ impl App {
                 // Tab strip
                 ui.horizontal(|ui| {
                     ui.spacing_mut().item_spacing.x = 2.0;
-                    let failed = self.tabs[self.active].run.as_ref().is_some_and(|r| r.failed());
+                    let failed = self.tabs[self.active]
+                        .run
+                        .as_ref()
+                        .is_some_and(|r| r.failed());
 
                     for (label, tab, alert) in [
                         ("Problèmes", BottomTab::Problems, failed),
@@ -35,29 +38,42 @@ impl App {
                     }
 
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        if widgets::icon_button(ui, Icon::Close, theme::FG, "Masquer (Ctrl+J)").clicked() {
+                        if widgets::icon_button(ui, Icon::Close, theme::FG, "Masquer (Ctrl+J)")
+                            .clicked()
+                        {
                             self.show_panel = false;
                         }
                         if self.bottom_tab == BottomTab::Output {
-                            let running = self.tabs[self.active].run.as_ref().is_some_and(|r| r.running());
+                            let running = self.tabs[self.active]
+                                .run
+                                .as_ref()
+                                .is_some_and(|r| r.running());
                             if running
-                                && widgets::icon_button(ui, Icon::Stop, theme::ERROR_RED, "Arrêter").clicked()
+                                && widgets::icon_button(ui, Icon::Stop, theme::ERROR_RED, "Arrêter")
+                                    .clicked()
                             {
                                 if let Some(r) = self.tabs[self.active].run.as_mut() {
                                     r.stop();
                                 }
                             }
-                            if widgets::icon_button(ui, Icon::Trash, theme::FG, "Effacer la sortie").clicked()
+                            if widgets::icon_button(ui, Icon::Trash, theme::FG, "Effacer la sortie")
+                                .clicked()
                             {
                                 self.tabs[self.active].run = None;
                             }
                         }
                         if self.bottom_tab == BottomTab::Terminal {
-                            if widgets::icon_button(ui, Icon::Trash, theme::FG, "Effacer").clicked() {
+                            if widgets::icon_button(ui, Icon::Trash, theme::FG, "Effacer").clicked()
+                            {
                                 self.terminal.clear();
                             }
-                            if widgets::icon_button(ui, Icon::Stop, theme::FG, "Interrompre (Ctrl+C)")
-                                .clicked()
+                            if widgets::icon_button(
+                                ui,
+                                Icon::Stop,
+                                theme::FG,
+                                "Interrompre (Ctrl+C)",
+                            )
+                            .clicked()
                             {
                                 self.terminal.send_interrupt();
                             }
@@ -125,7 +141,10 @@ impl App {
                                 .text_color(theme::SYN_STRING)
                                 .frame(false)
                                 .desired_width(f32::INFINITY)
-                                .hint_text(RichText::new("tapez une valeur puis Entrée").font(mono.clone())),
+                                .hint_text(
+                                    RichText::new("tapez une valeur puis Entrée")
+                                        .font(mono.clone()),
+                                ),
                         );
                         if std::mem::take(&mut run.focus_input) {
                             resp.request_focus();
@@ -173,14 +192,21 @@ impl App {
                 match &self.tabs[self.active].run {
                     Some(r) if r.failed() => {
                         ui.label(
-                            RichText::new("Le programme contient des erreurs :").color(theme::ERROR_RED),
+                            RichText::new("Le programme contient des erreurs :")
+                                .color(theme::ERROR_RED),
                         );
                         ui.add_space(4.0);
-                        let job = ansi::layout_job(r.stderr.trim_end(), FontId::monospace(14.0), theme::FG);
+                        let job = ansi::layout_job(
+                            r.stderr.trim_end(),
+                            FontId::monospace(14.0),
+                            theme::FG,
+                        );
                         ui.add(egui::Label::new(job).wrap_mode(egui::TextWrapMode::Extend));
                     }
                     Some(r) if r.finished => {
-                        ui.label(RichText::new("Aucun problème détecté.").color(theme::SUCCESS_GREEN));
+                        ui.label(
+                            RichText::new("Aucun problème détecté.").color(theme::SUCCESS_GREEN),
+                        );
                     }
                     Some(_) => {
                         ui.label(RichText::new("Exécution en cours…").italics().weak());

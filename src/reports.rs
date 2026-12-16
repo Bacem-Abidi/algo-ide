@@ -62,10 +62,16 @@ pub fn lex_errors(source: &str, filename: &str, errors: &[LexError]) -> String {
         .iter()
         .map(|err| {
             let (line, col, msg) = match err {
-                LexError::UnexpectedChar(c, l, col) => (*l, *col, format!("caractère inattendu `{c}`")),
-                LexError::UnterminatedString(l, col) => (*l, *col, "chaîne non terminée".to_string()),
+                LexError::UnexpectedChar(c, l, col) => {
+                    (*l, *col, format!("caractère inattendu `{c}`"))
+                }
+                LexError::UnterminatedString(l, col) => {
+                    (*l, *col, "chaîne non terminée".to_string())
+                }
                 LexError::InvalidNumber(s, l, col) => (*l, *col, format!("nombre invalide `{s}`")),
-                LexError::UnterminatedComment(l, col) => (*l, *col, "commentaire non terminé".to_string()),
+                LexError::UnterminatedComment(l, col) => {
+                    (*l, *col, "commentaire non terminé".to_string())
+                }
             };
             report(
                 source,

@@ -26,7 +26,13 @@ impl App {
             });
     }
 
-    pub(super) fn activity_icon(&mut self, ui: &mut egui::Ui, icon: Icon, act: Activity, tip: &str) {
+    pub(super) fn activity_icon(
+        &mut self,
+        ui: &mut egui::Ui,
+        icon: Icon,
+        act: Activity,
+        tip: &str,
+    ) {
         let (rect, resp) = ui.allocate_exact_size(vec2(48.0, 48.0), Sense::click());
         let active = self.show_sidebar && self.activity == act;
         let color = if active || resp.hovered() {
@@ -76,13 +82,22 @@ impl App {
             if widgets::icon_button(ui, Icon::Refresh, theme::FG, "Rafraîchir").clicked() {
                 self.explorer.refresh();
             }
-            if widgets::icon_button(ui, Icon::Files, theme::FG, "Ouvrir un fichier… (Ctrl+O)").clicked() {
+            if widgets::icon_button(ui, Icon::Files, theme::FG, "Ouvrir un fichier… (Ctrl+O)")
+                .clicked()
+            {
                 self.open_file_dialog();
             }
-            if widgets::icon_button(ui, Icon::Plus, theme::FG, "Nouveau fichier (Ctrl+N)").clicked() {
+            if widgets::icon_button(ui, Icon::Plus, theme::FG, "Nouveau fichier (Ctrl+N)").clicked()
+            {
                 self.new_tab();
             }
-            if widgets::icon_button(ui, Icon::Folder, theme::FG, "Ouvrir un dossier… (Ctrl+Maj+O)").clicked()
+            if widgets::icon_button(
+                ui,
+                Icon::Folder,
+                theme::FG,
+                "Ouvrir un dossier… (Ctrl+Maj+O)",
+            )
+            .clicked()
             {
                 self.open_folder_dialog();
             }

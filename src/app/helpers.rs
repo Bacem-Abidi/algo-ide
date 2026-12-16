@@ -24,7 +24,9 @@ pub(super) fn menu_style(ui: &mut egui::Ui) {
 
 /// Menu entry with a right-aligned shortcut; closes the menu when clicked.
 pub(super) fn menu_item(ui: &mut egui::Ui, label: &str, shortcut: &str) -> bool {
-    let clicked = ui.add(egui::Button::new(label).shortcut_text(shortcut)).clicked();
+    let clicked = ui
+        .add(egui::Button::new(label).shortcut_text(shortcut))
+        .clicked();
     if clicked {
         ui.close_menu();
     }
