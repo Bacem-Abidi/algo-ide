@@ -1,6 +1,6 @@
 [package]
 name = "atsharp-ide"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2021"
 rust-version = "1.76"
 description = "AT# IDE — éditeur, console et terminal pour l'algorithmique tunisienne (livré avec la commande atsharp)"
